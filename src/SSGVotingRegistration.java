@@ -77,3 +77,41 @@ abstract class Person {
         return name + " (" + getRole() + ")";
     }
 }
+
+class Voter extends Person {
+
+    private final String studentId;
+    private boolean voted;
+
+    private static int totalVoters = 0;
+
+    public Voter(String name, String studentId) throws InvalidStudentIdException {
+        super(name);
+        IdValidator.validate(studentId, name);
+        this.studentId = studentId;
+        this.voted = false;
+        totalVoters++;
+    }
+
+    public static int getTotalVoters() {
+        return totalVoters;
+    }
+
+    public String getStudentId() {
+        return studentId;
+    }
+
+    public boolean isVoted() {
+        return voted;
+    }
+
+    public void markAsVoted() {
+        voted = true;
+    }
+
+    @Override
+    public String getRole() {
+        return "Voter";
+    }
+}
+
