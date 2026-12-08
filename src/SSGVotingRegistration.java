@@ -13,3 +13,10 @@ interface Votable {
         return getVotes() + " vote(s)";
     }
 }
+
+class InvalidStudentIdException extends Exception {
+
+    public InvalidStudentIdException(String message) {
+        super(message);
+    }
+}
