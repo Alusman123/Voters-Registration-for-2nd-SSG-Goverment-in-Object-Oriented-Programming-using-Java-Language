@@ -115,3 +115,14 @@ class Voter extends Person {
     }
 }
 
+class SecondYearVoter extends Voter {
+
+    public SecondYearVoter(String name, String studentId) throws InvalidStudentIdException {
+        super(name, studentId);
+    }
+
+    @Override
+    public String getRole() {
+        return super.getRole() + " - 2nd Year";
+    }
+}
