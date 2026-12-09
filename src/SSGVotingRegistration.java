@@ -313,7 +313,6 @@ class VotingSystem {
         print("\nEnd of program. Thank you!");
     }
 
-<<<<<<< HEAD
     private void printMenu() {
         printLine();
         print("  STI PASAY-EDSA 2nd Year SSG Voting System");
@@ -326,6 +325,29 @@ class VotingSystem {
         print("  [6] Exit");
         printLine();
     }
-=======
+
+    private void registerPartylist() {
+        print("\n--- REGISTER PARTYLIST ---");
+        String partyName = readString("Partylist name: ");
+        if (partyName.isEmpty()) {
+            print("Partylist name cannot be empty.");
+            return;
+        }
+        if (findPartylist(partyName) != null) {
+            print("That partylist is already registered.");
+            return;
+        }
+
+        Partylist party = new Partylist(partyName);
+        for (int i = 0; i < Partylist.POSITIONS.length; i++) {
+            String candidateName = "";
+            while (candidateName.isEmpty()) {
+                candidateName = readString(Partylist.POSITIONS[i] + ": ");
+            }
+            party.setCandidate(i, candidateName);
+        }
+        partylists.add(party);
+        print("\nFinished! Partylist \"" + partyName + "\" has been registered.");
+    }
+
     
->>>>>>> 54817b6bb5dfd828a1c2eca2a8fd6082433eb222
