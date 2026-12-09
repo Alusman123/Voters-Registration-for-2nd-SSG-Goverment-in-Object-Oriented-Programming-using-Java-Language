@@ -556,4 +556,80 @@ class VotingSystem {
         return count;
     }
 
-    
+    private Partylist findPartylist(String name) {
+        for (Partylist p : partylists) {
+            if (p.getName().equalsIgnoreCase(name)) return p;
+        }
+        return null;
+    }
+
+    private Voter findVoter(String studentId) {
+        for (Voter v : voters) {
+            if (v.getStudentId().equalsIgnoreCase(studentId)) return v;
+        }
+        return null;
+    }
+
+    private String readString(String prompt) {
+        System.out.print(prompt);
+        return scanner.hasNextLine() ? scanner.nextLine().trim() : "";
+    }
+
+    private String readRequired(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            if (!scanner.hasNextLine()) {
+                return "N/A";
+            }
+            String text = scanner.nextLine().trim();
+            if (!text.isEmpty()) {
+                return text;
+            }
+            print("This field is required.");
+        }
+    }
+
+    private int readAge() {
+        while (true) {
+            int age = readInt("Age: ");
+            if (Voter.isValidAge(age)) {
+                return age;
+            }
+            print("Invalid age. Enter a number from " + Voter.MIN_AGE + " to " + Voter.MAX_AGE + ".");
+        }
+    }
+
+    private int readInt(String prompt) {
+        System.out.print(prompt);
+        if (!scanner.hasNextLine()) {
+            System.out.println();
+            print("No more input. Closing the program.");
+            System.exit(0);
+        }
+        try {
+            return Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    private void print(String text) {
+        System.out.println(text);
+    }
+
+    private void print(String label, int value) {
+        System.out.println(label + " : " + value);
+    }
+
+    private void printLine() {
+        System.out.println("==========================================");
+    }
+}
+
+public class SSGVotingRegistration {
+
+    public static void main(String[] args) {
+        VotingSystem system = new VotingSystem();
+        system.run();
+    }
+}
