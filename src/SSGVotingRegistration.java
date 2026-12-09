@@ -471,4 +471,89 @@ class VotingSystem {
         }
     }
 
+    private Candidate chooseCandidate(int positionIndex) {
+        print("\n--- " + Partylist.POSITIONS[positionIndex].toUpperCase() + " ---");
+        for (int i = 0; i < partylists.size(); i++) {
+            Partylist p = partylists.get(i);
+            print("  [" + (i + 1) + "] " + p.getCandidate(positionIndex).getName()
+                    + "  (" + p.getName() + ")");
+        }
+        while (true) {
+            int choice = readInt("Vote for " + Partylist.POSITIONS[positionIndex] + ": ");
+            if (choice >= 1 && choice <= partylists.size()) {
+                return partylists.get(choice - 1).getCandidate(positionIndex);
+            }
+            print("Invalid choice. Pick a number from the list.");
+        }
+    }
+
+    private void showRegisteredPeople() {
+        print("\n--- REGISTERED PEOPLE ---");
+        ArrayList<Person> people = new ArrayList<>();
+        for (Partylist p : partylists) {
+            for (int i = 0; i < Partylist.POSITIONS.length; i++) {
+                people.add(p.getCandidate(i));
+            }
+        }
+        people.addAll(voters);
+
+        if (people.isEmpty()) {
+            print("Nobody is registered yet.");
+            return;
+        }
+        for (Person p : people) {
+            print("  - " + p);
+            if (p instanceof Candidate) {
+                Candidate c = (Candidate) p;
+                print("      " + c.getPartyName() + " | " + c.getVotesLabel());
+            } else if (p instanceof Voter) {
+                Voter v = (Voter) p;
+                print("      " + v.getDetails() + " | " + (v.isVoted() ? "Voted" : "Not yet voted"));
+            }
+        }
+    }
+
+    private void showResults() {
+        print("\n==================== ELECTION RESULTS ====================");
+        if (partylists.isEmpty()) {
+            print("No partylists were registered.");
+            return;
+        }
+        for (int i = 0; i < Partylist.POSITIONS.length; i++) {
+            print("\n" + Partylist.POSITIONS[i]);
+            Candidate winner = null;
+            boolean tie = false;
+            for (Partylist p : partylists) {
+                Candidate c = p.getCandidate(i);
+                print("  " + c.getName() + " (" + p.getName() + ") - " + c.getVotesLabel());
+                if (winner == null || c.getVotes() > winner.getVotes()) {
+                    winner = c;
+                    tie = false;
+                } else if (c.getVotes() == winner.getVotes()) {
+                    tie = true;
+                }
+            }
+            if (winner.getVotes() == 0) {
+                print("  >> No votes yet.");
+            } else if (tie) {
+                print("  >> Tie for the highest votes.");
+            } else {
+                print("  >> Leading/Winner: " + winner.getName());
+            }
+        }
+        print("");
+        print("Total partylists", partylists.size());
+        print("Total candidates", Candidate.getTotalCandidates());
+        print("Voters who voted", countVoted());
+        print("Registered voters", Voter.getTotalVoters());
+    }
+
+    private int countVoted() {
+        int count = 0;
+        for (Voter v : voters) {
+            if (v.isVoted()) count++;
+        }
+        return count;
+    }
+
     
