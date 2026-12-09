@@ -138,8 +138,11 @@ class Voter extends Person {
 
     public static final int MIN_AGE = 15;
     public static final int MAX_AGE = 60;
+    public static final int MIN_YEAR = 1;
+    public static final int MAX_YEAR = 4;
 
     private final String studentId;
+    private final int yearLevel;
     private final int age;
     private final String section;
     private final String course;
@@ -150,14 +153,15 @@ class Voter extends Person {
     private static int totalVoters = 0;
 
     public Voter(String name, String studentId) throws InvalidStudentIdException {
-        this(name, studentId, 0, "N/A", "N/A");
+        this(name, studentId, 0, 0, "N/A", "N/A");
     }
 
-    public Voter(String name, String studentId, int age, String section, String course)
+    public Voter(String name, String studentId, int yearLevel, int age, String section, String course)
             throws InvalidStudentIdException {
         super(name);
         IdValidator.validate(studentId, name);
         this.studentId = studentId;
+        this.yearLevel = yearLevel;
         this.age = age;
         this.section = section;
         this.course = course;
@@ -173,8 +177,31 @@ class Voter extends Person {
         return age >= MIN_AGE && age <= MAX_AGE;
     }
 
+    public static boolean isValidYearLevel(int yearLevel) {
+        return yearLevel >= MIN_YEAR && yearLevel <= MAX_YEAR;
+    }
+
     public String getStudentId() {
         return studentId;
+    }
+
+    public int getYearLevel() {
+        return yearLevel;
+    }
+
+    public String getYearLabel() {
+        switch (yearLevel) {
+            case 1:
+                return "1st Year";
+            case 2:
+                return "2nd Year";
+            case 3:
+                return "3rd Year";
+            case 4:
+                return "4th Year";
+            default:
+                return "Year N/A";
+        }
     }
 
     public int getAge() {
@@ -190,8 +217,8 @@ class Voter extends Person {
     }
 
     public String getDetails() {
-        return "ID: " + studentId + " | Age: " + age + " | Section: " + section
-                + " | Course: " + course;
+        return "ID: " + studentId + " | Year: " + getYearLabel() + " | Age: " + age
+                + " | Section: " + section + " | Course: " + course;
     }
 
     public boolean isVoted() {
@@ -222,16 +249,16 @@ class Voter extends Person {
     }
 }
 
-class SecondYearVoter extends Voter {
+class StudentVoter extends Voter {
 
-    public SecondYearVoter(String name, String studentId, int age, String section, String course)
-            throws InvalidStudentIdException {
-        super(name, studentId, age, section, course);
+    public StudentVoter(String name, String studentId, int yearLevel, int age,
+            String section, String course) throws InvalidStudentIdException {
+        super(name, studentId, yearLevel, age, section, course);
     }
 
     @Override
     public String getRole() {
-        return super.getRole() + " - 2nd Year";
+        return super.getRole() + " - " + getYearLabel();
     }
 }
 
@@ -315,7 +342,7 @@ class VotingSystem {
 
     private void printMenu() {
         printLine();
-        print("  STI PASAY-EDSA 2nd Year SSG Voting System");
+        print("  STI PASAY-EDSA SSG Voting System");
         printLine();
         print("  [1] Register partylist");
         print("  [2] Start voting");
@@ -393,11 +420,12 @@ class VotingSystem {
             print("\nWelcome back, " + voter.getName() + ". Your details are already saved.");
         } else {
             print("\n--- STUDENT DETAILS ---");
+            int yearLevel = readYearLevel();
             int age = readAge();
             String section = readRequired("Section: ");
             String course = readRequired("Course (e.g. BSIT): ");
             try {
-                voter = new SecondYearVoter(voterName, studentId, age, section, course);
+                voter = new StudentVoter(voterName, studentId, yearLevel, age, section, course);
             } catch (InvalidStudentIdException e) {
                 print(e.getMessage());
                 return false;
@@ -586,6 +614,16 @@ class VotingSystem {
                 return text;
             }
             print("This field is required.");
+        }
+    }
+
+    private int readYearLevel() {
+        while (true) {
+            int yearLevel = readInt("Year level (" + Voter.MIN_YEAR + " to " + Voter.MAX_YEAR + "): ");
+            if (Voter.isValidYearLevel(yearLevel)) {
+                return yearLevel;
+            }
+            print("Invalid year level. Enter a number from " + Voter.MIN_YEAR + " to " + Voter.MAX_YEAR + ".");
         }
     }
 
