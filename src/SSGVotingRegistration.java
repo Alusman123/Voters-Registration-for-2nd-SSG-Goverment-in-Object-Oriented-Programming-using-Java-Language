@@ -313,6 +313,7 @@ class VotingSystem {
         print("\nEnd of program. Thank you!");
     }
 
+<<<<<<< HEAD
     private void printMenu() {
         printLine();
         print("  STI PASAY-EDSA 2nd Year SSG Voting System");
@@ -325,3 +326,6 @@ class VotingSystem {
         print("  [6] Exit");
         printLine();
     }
+=======
+    
+>>>>>>> 54817b6bb5dfd828a1c2eca2a8fd6082433eb222
