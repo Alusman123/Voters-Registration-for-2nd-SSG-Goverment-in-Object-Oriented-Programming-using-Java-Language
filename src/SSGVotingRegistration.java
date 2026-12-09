@@ -234,3 +234,4 @@ class SecondYearVoter extends Voter {
         return super.getRole() + " - 2nd Year";
     }
 }
+
