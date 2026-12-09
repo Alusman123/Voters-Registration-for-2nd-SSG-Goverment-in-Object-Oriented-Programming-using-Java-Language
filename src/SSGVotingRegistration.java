@@ -134,17 +134,24 @@ class Candidate extends Person implements Votable {
     }
 }
 
-class SecondYearVoter extends Voter {
+class Voter extends Person {
 
-    public SecondYearVoter(String name, String studentId) throws InvalidStudentIdException {
-        super(name, studentId);
-    }
+    public static final int MIN_AGE = 15;
+    public static final int MAX_AGE = 60;
 
-    @Override
-    public String getRole() {
-        return super.getRole() + " - 2nd Year";
+    private final String studentId;
+    private final int age;
+    private final String section;
+    private final String course;
+    private boolean voted;
+
+    private Candidate[] ballot;
+
+    private static int totalVoters = 0;
+
+    public Voter(String name, String studentId) throws InvalidStudentIdException {
+        this(name, studentId, 0, "N/A", "N/A");
     }
-}
 
 class Partylist {
 
