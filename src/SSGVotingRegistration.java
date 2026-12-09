@@ -439,4 +439,36 @@ class VotingSystem {
         }
     }
 
+    private void viewMyVote() {
+        print("\n--- VIEW MY VOTE ---");
+        String name = readString("Voter name: ");
+        String id = readString("Student ID: ");
+
+        if (!IdValidator.isValid(id)) {
+            print("Invalid student ID. It must start with " + IdValidator.REQUIRED_PREFIX
+                    + " and have digits only.");
+            return;
+        }
+        Voter voter = findVoter(id);
+        if (voter == null || !voter.getName().equalsIgnoreCase(name)) {
+            print("No voter found with that name and Student ID.");
+            return;
+        }
+        showBallot(voter);
+    }
+
+    private void showBallot(Voter voter) {
+        print("\n--- MY VOTE ---");
+        print(voter.getName() + " - " + voter.getDetails());
+        if (!voter.isVoted()) {
+            print("You have not voted yet.");
+            return;
+        }
+        Candidate[] ballot = voter.getBallot();
+        for (int i = 0; i < ballot.length; i++) {
+            print("  " + Partylist.POSITIONS[i] + ": " + ballot[i].getName()
+                    + " (" + ballot[i].getPartyName() + ")");
+        }
+    }
+
     
