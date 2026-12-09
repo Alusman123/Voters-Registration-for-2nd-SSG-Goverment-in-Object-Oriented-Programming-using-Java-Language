@@ -78,40 +78,59 @@ abstract class Person {
     }
 }
 
-class Voter extends Person {
+class Candidate extends Person implements Votable {
 
-    private final String studentId;
-    private boolean voted;
+    private String position;
+    private final String partyName;
+    private int votes;
 
-    private static int totalVoters = 0;
+    private static int totalCandidates = 0;
 
-    public Voter(String name, String studentId) throws InvalidStudentIdException {
+    public Candidate(String name) {
+        this(name, "Unassigned");
+    }
+
+    public Candidate(String name, String position) {
+        this(name, position, "Independent");
+    }
+
+    public Candidate(String name, String position, String partyName) {
         super(name);
-        IdValidator.validate(studentId, name);
-        this.studentId = studentId;
-        this.voted = false;
-        totalVoters++;
+        this.position = position;
+        this.partyName = partyName;
+        this.votes = 0;
+        totalCandidates++;
     }
 
-    public static int getTotalVoters() {
-        return totalVoters;
+    public static int getTotalCandidates() {
+        return totalCandidates;
     }
 
-    public String getStudentId() {
-        return studentId;
+    public String getPosition() {
+        return position;
     }
 
-    public boolean isVoted() {
-        return voted;
+    public void setPosition(String position) {
+        this.position = position;
     }
 
-    public void markAsVoted() {
-        voted = true;
+    public String getPartyName() {
+        return partyName;
     }
 
     @Override
     public String getRole() {
-        return "Voter";
+        return "Candidate for " + position;
+    }
+
+    @Override
+    public void addVote() {
+        votes++;
+    }
+
+    @Override
+    public int getVotes() {
+        return votes;
     }
 }
 
