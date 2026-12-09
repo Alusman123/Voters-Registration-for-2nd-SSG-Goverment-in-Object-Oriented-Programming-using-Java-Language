@@ -350,4 +350,91 @@ class VotingSystem {
         print("\nFinished! Partylist \"" + partyName + "\" has been registered.");
     }
 
-    
+    private boolean startVoting() {
+        if (partylists.isEmpty()) {
+            print("\nNo Available Vote. Please register a partylist first.");
+            return false;
+        }
+
+        print("\n--- VOTER REGISTRATION ---");
+        String voterName = readString("Voter name: ");
+        if (voterName.isEmpty()) {
+            print("Name is required.");
+            return false;
+        }
+        print("Student ID must start with " + IdValidator.REQUIRED_PREFIX
+                + ". Type BACK to return to the menu.");
+
+        String studentId = "";
+        boolean idOk = false;
+        while (!idOk) {
+            studentId = readString("Student ID: ");
+            if (studentId.equalsIgnoreCase("BACK")) {
+                return false;
+            }
+            try {
+                IdValidator.validate(studentId, voterName);
+                idOk = true;
+            } catch (InvalidStudentIdException e) {
+                print(e.getMessage());
+            }
+        }
+
+        Voter voter = findVoter(studentId);
+        if (voter != null) {
+            if (!voter.getName().equalsIgnoreCase(voterName)) {
+                print("\nThis Student ID is registered under a different name.");
+                return false;
+            }
+            if (voter.isVoted()) {
+                print("\nSorry, " + voter.getName() + ". You have already voted and cannot vote again.");
+                return false;
+            }
+            print("\nWelcome back, " + voter.getName() + ". Your details are already saved.");
+        } else {
+            print("\n--- STUDENT DETAILS ---");
+            int age = readAge();
+            String section = readRequired("Section: ");
+            String course = readRequired("Course (e.g. BSIT): ");
+            try {
+                voter = new SecondYearVoter(voterName, studentId, age, section, course);
+            } catch (InvalidStudentIdException e) {
+                print(e.getMessage());
+                return false;
+            }
+            voters.add(voter);
+            print("\nRegistered! " + voter.getName() + " - " + voter.getDetails());
+        }
+
+        print("\nYou may vote for " + Votable.MAX_VOTES_PER_POSITION
+                + " candidate per position.");
+
+        Candidate[] picks = new Candidate[Partylist.POSITIONS.length];
+        for (int i = 0; i < Partylist.POSITIONS.length; i++) {
+            picks[i] = chooseCandidate(i);
+        }
+
+        print("\n--- YOUR BALLOT ---");
+        for (int i = 0; i < picks.length; i++) {
+            print(Partylist.POSITIONS[i] + ": " + picks[i].getName());
+        }
+        String confirm = readString("Submit ballot? (Y/N): ");
+        if (!confirm.equalsIgnoreCase("Y")) {
+            print("Ballot cancelled. Nothing was counted.");
+            return false;
+        }
+
+        voter.castBallot(picks);
+        print("\nFinished! Thank you for voting, " + voter.getName() + ".");
+
+        while (true) {
+            print("\n  [1] Show Result");
+            print("  [2] View My Vote");
+            print("  [3] Back to Menu");
+            int choice = readInt("Enter choice: ");
+            if (choice == 1) return true;
+            if (choice == 2) showBallot(voter);
+            else if (choice == 3) return false;
+            else print("Invalid choice.");
+        }
+    }
