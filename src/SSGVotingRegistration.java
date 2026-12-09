@@ -271,3 +271,57 @@ class Partylist {
     }
 }
 
+class VotingSystem {
+
+    private final ArrayList<Partylist> partylists = new ArrayList<>();
+
+    private final ArrayList<Voter> voters = new ArrayList<>();
+
+    private final Scanner scanner = new Scanner(System.in);
+
+    public void run() {
+        boolean running = true;
+        while (running) {
+            printMenu();
+            int choice = readInt("Enter choice: ");
+            switch (choice) {
+                case 1:
+                    registerPartylist();
+                    break;
+                case 2:
+                    boolean wantsResults = startVoting();
+                    if (wantsResults) {
+                        showResults();
+                    }
+                    break;
+                case 3:
+                    viewMyVote();
+                    break;
+                case 4:
+                    showRegisteredPeople();
+                    break;
+                case 5:
+                    showResults();
+                    break;
+                case 6:
+                    running = false;
+                    break;
+                default:
+                    print("Invalid choice. Please try again.");
+            }
+        }
+        print("\nEnd of program. Thank you!");
+    }
+
+    private void printMenu() {
+        printLine();
+        print("  STI PASAY-EDSA 2nd Year SSG Voting System");
+        printLine();
+        print("  [1] Register partylist");
+        print("  [2] Start voting");
+        print("  [3] View my vote");
+        print("  [4] View registered people");
+        print("  [5] Show results");
+        print("  [6] Exit");
+        printLine();
+    }
