@@ -220,27 +220,20 @@ public class VotingSystem {
 
     private void showRegisteredPeople() {
         print("\n--- REGISTERED PEOPLE ---");
-        ArrayList<Person> people = new ArrayList<>();
-        for (Partylist p : partylists) {
-            for (int i = 0; i < Partylist.POSITIONS.length; i++) {
-                people.add(p.getCandidate(i));
-            }
-        }
-        people.addAll(voters);
-
-        if (people.isEmpty()) {
+        if (partylists.isEmpty() && voters.isEmpty()) {
             print("Nobody is registered yet.");
             return;
         }
-        for (Person p : people) {
-            print("  - " + p);
-            if (p instanceof Candidate) {
-                Candidate c = (Candidate) p;
+        for (Partylist partylist : partylists) {
+            for (int i = 0; i < Partylist.POSITIONS.length; i++) {
+                Candidate c = partylist.getCandidate(i);
+                print("  - " + c);
                 print("      " + c.getPartyName() + " | " + c.getVotesLabel());
-            } else if (p instanceof Voter) {
-                Voter v = (Voter) p;
-                print("      " + v.getDetails() + " | " + (v.isVoted() ? "Voted" : "Not yet voted"));
             }
+        }
+        for (Voter v : voters) {
+            print("  - " + v);
+            print("      " + v.getDetails() + " | " + (v.isVoted() ? "Voted" : "Not yet voted"));
         }
     }
 

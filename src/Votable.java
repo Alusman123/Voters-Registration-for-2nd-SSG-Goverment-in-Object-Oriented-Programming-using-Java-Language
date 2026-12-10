@@ -1,0 +1,12 @@
+public interface Votable {
+
+    int MAX_VOTES_PER_POSITION = 1;
+
+    void addVote();
+
+    int getVotes();
+
+    default String getVotesLabel() {
+        return getVotes() + " vote(s)";
+    }
+}
