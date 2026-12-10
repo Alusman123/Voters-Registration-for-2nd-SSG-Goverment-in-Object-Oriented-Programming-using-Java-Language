@@ -15,29 +15,18 @@ public class VotingSystem {
             printMenu();
             int choice = readInt("Enter choice: ");
             switch (choice) {
-                case 1:
-                    registerPartylist();
-                    break;
-                case 2:
+                case 1 -> registerPartylist();
+                case 2 -> {
                     boolean wantsResults = startVoting();
                     if (wantsResults) {
                         showResults();
                     }
-                    break;
-                case 3:
-                    viewMyVote();
-                    break;
-                case 4:
-                    showRegisteredPeople();
-                    break;
-                case 5:
-                    showResults();
-                    break;
-                case 6:
-                    running = false;
-                    break;
-                default:
-                    print("Invalid choice. Please try again.");
+                }
+                case 3 -> viewMyVote();
+                case 4 -> showRegisteredPeople();
+                case 5 -> showResults();
+                case 6 -> running = false;
+                default -> print("Invalid choice. Please try again.");
             }
         }
         print("\nEnd of program. Thank you!");
@@ -163,10 +152,16 @@ public class VotingSystem {
             print("  [2] View My Vote");
             print("  [3] Back to Menu");
             int choice = readInt("Enter choice: ");
-            if (choice == 1) return true;
-            if (choice == 2) showBallot(voter);
-            else if (choice == 3) return false;
-            else print("Invalid choice.");
+            switch (choice) {
+                case 1 -> {
+                    return true;
+                }
+                case 2 -> showBallot(voter);
+                case 3 -> {
+                    return false;
+                }
+                default -> print("Invalid choice.");
+            }
         }
     }
 
@@ -256,6 +251,10 @@ public class VotingSystem {
                 } else if (c.getVotes() == winner.getVotes()) {
                     tie = true;
                 }
+            }
+            if (winner == null) {
+                print("  >> No candidates registered.");
+                continue;
             }
             if (winner.getVotes() == 0) {
                 print("  >> No votes yet.");
